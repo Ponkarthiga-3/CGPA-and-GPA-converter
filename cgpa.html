@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="cgpaCalculatorApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        header, footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #444;
+        }
+        nav a {
+            padding: 14px 20px;
+            display: block;
+            color: white;
+            text-decoration: none;
+        }
+        nav a:hover {
+            background-color: #555;
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 30px;
+        }
+        .content-link {
+            display: block;
+            margin: 20px;
+            padding: 10px;
+            text-decoration: none;
+            color: white;
+            background-color: #007BFF;
+            border-radius: 5px;
+        }
+        .content-link:hover {
+            background-color: #0056b3;
+        }
+        input[type="number"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script>
+        angular.module('cgpaCalculatorApp', [])
+            .controller('CgpaCalculatorController', function($scope) {
+                $scope.semesters = {
+                    semester1: null,
+                    semester2: null,
+                    semester3: null,
+                    semester4: null
+                };
+
+                $scope.calculateCGPA = function() {
+                    let sem1 = parseFloat($scope.semesters.semester1) || 0;
+                    let sem2 = parseFloat($scope.semesters.semester2) || 0;
+                    let sem3 = parseFloat($scope.semesters.semester3) || 0;
+                    let sem4 = parseFloat($scope.semesters.semester4) || 0;
+
+                    $scope.cgpa = ((sem1 + sem2 + sem3 + sem4) / 4).toFixed(2);
+                };
+            });
+    </script>
+</head>
+<body ng-controller="CgpaCalculatorController">
+    <header>
+        <h1>CGPA Conversion Portal</h1>
+    </header>
+    <nav>
+        <a href="cgpahome.html">Home</a>
+        <a href="gpa.html">GPA Calculator</a>
+        <a href="cgpa.html">CGPA Converter</a>
+    </nav>
+    <br>
+    <div class="container">
+        <h2>CGPA Calculator</h2>
+
+        <form ng-submit="calculateCGPA()">
+            <label for="semester1">Semester 1 GPA:</label>
+            <input type="number" id="semester1" ng-model="semesters.semester1" step="0.01" min="0" max="10" required>
+
+            <label for="semester2">Semester 2 GPA:</label>
+            <input type="number" id="semester2" ng-model="semesters.semester2" step="0.01" min="0" max="10" required>
+
+            <label for="semester3">Semester 3 GPA:</label>
+            <input type="number" id="semester3" ng-model="semesters.semester3" step="0.01" min="0" max="10" required>
+
+            <label for="semester4">Semester 4 GPA:</label>
+            <input type="number" id="semester4" ng-model="semesters.semester4" step="0.01" min="0" max="10" required>
+
+            <button type="submit">Calculate CGPA</button>
+        </form>
+        <div class="result" ng-if="cgpa !== undefined">Your CGPA is: {{ cgpa }}</div>
+    </div>
+    <br>
+    <footer>
+        <p>&copy; 2024 CGPA Conversion Portal</p>
+    </footer>
+</body>
+</html>

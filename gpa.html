@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="gpaCalculatorApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        header, footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #444;
+        }
+        nav a {
+            padding: 14px 20px;
+            display: block;
+            color: white;
+            text-decoration: none;
+        }
+        nav a:hover {
+            background-color: #555;
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+        }
+        h1 {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        .result {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+        }
+        .add-row-btn {
+            margin-bottom: 20px;
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script>
+        angular.module('gpaCalculatorApp', [])
+            .controller('GpaCalculatorController', function($scope) {
+                $scope.subjects = [
+                    {name: 'Mathematics', code: 'MATH101', credits: null, grade: ''},
+                    {name: 'Physics', code: 'PHY101', credits: null, grade: ''},
+                    {name: 'Chemistry', code: 'CHEM101', credits: null, grade: ''},
+		    {name: 'Data structure ', code: 'IT101', credits: null, grade: ''},
+		    {name: 'java', code: 'IT102', credits: null, grade: ''},
+		     {name: 'Software', code: 'IT103', credits: null, grade: ''},
+
+                ];
+
+                $scope.gradePoints = {
+                    'O': 10,
+                    'A+': 9,
+                    'A': 8,
+                    'B+': 7,
+                    'B': 6,
+                    'C': 5,
+                    
+                };
+
+                $scope.addRow = function() {
+                    $scope.subjects.push({name: '', code: '', credits: null, grade: ''});
+                };
+
+                $scope.calculateGPA = function() {
+                    let totalCredits = 0;
+                    let totalPoints = 0;
+
+                    $scope.subjects.forEach(subject => {
+                        if (subject.credits && subject.grade) {
+                            totalCredits += subject.credits;
+                            totalPoints += subject.credits * $scope.gradePoints[subject.grade];
+                        }
+                    });
+
+                    $scope.gpa = totalPoints / totalCredits;
+                };
+            });
+    </script>
+</head>
+<body ng-controller="GpaCalculatorController">
+    <header>
+        <h1>CGPA Conversion Portal</h1>
+    </header>
+    <nav>
+        <a href="cgpahome.html">Home</a>
+        <a href="gpa.html">GPA Calculator</a>
+        <a href="cgpa.html">CGPA Converter</a>
+    </nav>
+    <main>
+        <h1>GPA Calculator</h1>
+        <button class="add-row-btn" ng-click="addRow()">Add Row</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject Name</th>
+                    <th>Subject Code</th>
+                    <th>Credits</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="subject in subjects">
+                    <td><input type="text" ng-model="subject.name"></td>
+                    <td><input type="text" ng-model="subject.code"></td>
+                    <td><input type="number" ng-model="subject.credits" min="0" step="0.1"></td>
+                    <td>
+                        <select ng-model="subject.grade">
+                            <option value="">Select Grade</option>
+                            <option value="O">O</option>
+                            <option value="A+">A+</option>
+                            <option value="A">A</option>
+                            <option value="B+">B+</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                         
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <button ng-click="calculateGPA()">Calculate GPA</button>
+        <p class="result" ng-if="gpa">Your GPA is: {{ gpa.toFixed(2) }}</p>
+    </main>
+    <footer>
+        <p>&copy; 2024 CGPA Conversion Portal</p>
+    </footer>
+</body>
+</html>
